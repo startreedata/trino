@@ -61,6 +61,7 @@ pinot_container() {
 
 pinot_admin() {
     docker run --pull=never --rm --network "$network" --memory 850m \
+        --user "$(id -u):$(id -g)" \
         --env 'JAVA_OPTS=-Xmx420m -XX:ActiveProcessorCount=2 -Dlog4j2.configurationFile=conf/log4j2.xml' \
         --mount "type=bind,src=$work,dst=/work" "$pinot" "$@"
 }
