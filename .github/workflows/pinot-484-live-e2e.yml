@@ -1,0 +1,30 @@
+name: Published Trino 484 Pinot live E2E
+
+on:
+  push:
+    branches:
+      - codex/trino-pinot-484-live-e2e-20261129
+
+permissions:
+  contents: read
+
+jobs:
+  query:
+    if: github.repository == 'startreedata/trino'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/pinot-e2e-484
+      - name: Query live Pinot with the published connector
+        run: bash .github/pinot-e2e-484/run-e2e.sh "$RUNNER_TEMP/trino-pinot-e2e"
+      - name: Save test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: trino-pinot-484-live-e2e
+          path: ${{ runner.temp }}/trino-pinot-e2e/
+          if-no-files-found: ignore
+          retention-days: 7

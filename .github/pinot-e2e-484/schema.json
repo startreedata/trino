@@ -1,0 +1,8 @@
+{
+  "schemaName": "trino_e2e",
+  "dimensionFieldSpecs": [
+    {"name": "id", "dataType": "INT"},
+    {"name": "region", "dataType": "STRING"}
+  ],
+  "metricFieldSpecs": [{"name": "amount", "dataType": "LONG"}]
+}

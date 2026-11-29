@@ -1,0 +1,10 @@
+{
+  "tableName": "trino_e2e",
+  "tableType": "OFFLINE",
+  "segmentsConfig": {
+    "replication": "1"
+  },
+  "tenants": {},
+  "tableIndexConfig": {"loadMode": "MMAP"},
+  "metadata": {}
+}
